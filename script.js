@@ -1,8 +1,8 @@
 const questions = [
     {
         question: "What is the strongest password?",
-        choices: ["123456", "password", "P@ssw0rd123", "qwerty"],
-        correctAnswer: "P@ssw0rd123"
+        choices: ["123456", "password", "A long unique passphrase", "qwerty"],
+        correctAnswer: "A long unique passphrase"
     },
     {
         question: "What is phishing?",
@@ -25,7 +25,7 @@ const questions = [
         correctAnswer: "A software that causes harm to a system"
     },
     {
-        question: "Which of the following is an example of a secure website?",
+        question: "Which URL uses encrypted HTTPS transport?",
         choices: ["http://example.com", "ftp://example.com", "https://example.com", "www.example.com"],
         correctAnswer: "https://example.com"
     },
@@ -92,7 +92,15 @@ function displayQuestion() {
 
 function displayResult() {
     const resultContainer = document.getElementById('result-container');
-    resultContainer.innerHTML = `You answered ${score} out of ${questions.length} questions correctly!`;
+    resultContainer.textContent = `You answered ${score} out of ${questions.length} questions correctly!`;
+    document.getElementById('question-container').replaceChildren();
+    const next = document.getElementById('next-button');
+    next.disabled = true;
+    const restart = document.createElement('button');
+    restart.type = 'button';
+    restart.textContent = 'Try again';
+    restart.addEventListener('click', () => { currentQuestionIndex = 0; score = 0; resultContainer.replaceChildren(); displayQuestion(); });
+    resultContainer.append(document.createElement('br'), restart);
 }
 
 document.getElementById('next-button').addEventListener('click', () => {
